@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Asistente Empresarial</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="chat">
+        <header class="chat-header">
+            <div>
+                <p class="chat-kicker">Absolut 360° · Consultas</p>
+                <h2>Asistente Empresarial</h2>
+            </div>
+            <span class="status" aria-label="Asistente en línea"><span></span> En línea</span>
+        </header>
+        <div id="messages" aria-live="polite">
+            <div class="message bot welcome">
+                Hola, soy el asistente de Absolut 360°. ¿En qué podemos ayudarte hoy?
+            </div>
+        </div>
+    
+        <form id="chatForm">
+            <input id="message" placeholder="Cuéntanos sobre tu proyecto..."
+                required autocomplete="off">
+            <button type="submit" aria-label="Enviar consulta">Enviar <span aria-hidden="true">↗</span></button>
+        </form>
+    </main>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
