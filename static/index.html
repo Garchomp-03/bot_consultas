@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Asistente Empresarial</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <main class="chat">
@@ -23,11 +23,11 @@
     
         <form id="chatForm">
             <input id="message" placeholder="Cuéntanos sobre tu proyecto..."
-                required autocomplete="off">
+                required maxlength="4000" autocomplete="off">
             <button type="submit" aria-label="Enviar consulta">Enviar <span aria-hidden="true">↗</span></button>
         </form>
     </main>
     
-    <script src="/static/script.js"></script>
+    <script src="/script.js"></script>
 </body>
 </html>
