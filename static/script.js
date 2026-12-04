@@ -62,7 +62,7 @@ form.addEventListener("submit", async (event) => {
 	event.preventDefault();
 
 	const message = input.value.trim();
-	if (!message) return;
+	if (!message || button.disabled) return;
 
 	addMessage(message, "user");
 	input.value = "";
@@ -81,19 +81,15 @@ form.addEventListener("submit", async (event) => {
 			})
 		});
 
-		const data = await response.json();
+		const data = await response.json().catch(() => null);
 		if (!response.ok) {
-			throw new Error(data.error || "Error del servidor");
+			addMessage(data?.error || "El asistente no está disponible por el momento.", "bot");
+			return;
 		}
 
-		if (typeof data.conversation_id !== "string" || !data.conversation_id) {
-			throw new Error("El servidor no devolvió el identificador de conversación");
-		}
-
-		sessionStorage.setItem(conversationStorageKey, data.conversation_id);
-		addMessage(data.reply, "bot");
-	} catch (error) {
-		addMessage(error.message, "bot");
+		addMessage(data?.reply || "El asistente no devolvió una respuesta.", "bot");
+	} catch {
+		addMessage("No se pudo conectar con el asistente. Intenta de nuevo en unos momentos.", "bot");
 	} finally {
 		button.disabled = false;
 		newConversationButton.disabled = false;
