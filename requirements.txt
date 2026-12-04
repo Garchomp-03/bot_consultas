@@ -1,0 +1,5 @@
+Flask
+python-dotenv
+azure-identity
+azure-ai-projects
+gunicorn

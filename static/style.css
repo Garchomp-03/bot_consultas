@@ -76,6 +76,17 @@ body {
  background: var(--red);
 }
 
+.chat-actions {
+ display: flex;
+ justify-content: flex-end;
+ margin: 14px 0;
+}
+
+.chat-actions button {
+ padding: 8px 10px;
+ font-size: 11px;
+}
+
 input, button {
  padding: 12px;
  font-size: 15px;
